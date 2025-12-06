@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Calculator Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 400px;
+      overflow: hidden;
+    }
+    
+    /* Lock Screen */
+    #lockScreen {
+      padding: 40px 30px;
+      text-align: center;
+    }
+    
+    .lock-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    
+    .lock-icon svg {
+      width: 40px;
+      height: 40px;
+      color: white;
+    }
+    
+    #lockScreen h1 {
+      font-size: 24px;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    #lockScreen .subtitle {
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+    
+    .features {
+      text-align: left;
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    
+    .features h3 {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      color: #4b5563;
+      font-size: 14px;
+    }
+    
+    .feature-item svg {
+      width: 18px;
+      height: 18px;
+      color: #10b981;
+      flex-shrink: 0;
+    }
+    
+    .price-tag {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    .price-tag span {
+      font-size: 16px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+    
+    .one-time {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    
+    .buy-btn {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.5);
+    }
+    
+    .buy-btn:active {
+      transform: translateY(0);
+    }
+    
+    .buy-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    /* Unlocked App */
+    #unlockedApp {
+      display: none;
+    }
+    
+    .app-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    
+    .app-header h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    
+    .app-header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    
+    .calculator {
+      padding: 24px;
+    }
+    
+    .display {
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: right;
+      margin-bottom: 16px;
+      min-height: 80px;
+    }
+    
+    .display .expression {
+      font-size: 14px;
+      color: #9ca3af;
+      min-height: 20px;
+    }
+    
+    .display .result {
+      font-size: 32px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    
+    .key {
+      padding: 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    .key:active {
+      transform: scale(0.95);
+    }
+    
+    .key-num {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+    
+    .key-num:hover {
+      background: #e5e7eb;
+    }
+    
+    .key-op {
+      background: #667eea;
+      color: white;
+    }
+    
+    .key-op:hover {
+      background: #5a67d8;
+    }
+    
+    .key-func {
+      background: #374151;
+      color: white;
+    }
+    
+    .key-func:hover {
+      background: #4b5563;
+    }
+    
+    .key-equals {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      grid-column: span 2;
+    }
+    
+    .key-equals:hover {
+      opacity: 0.9;
+    }
+    
+    /* Pro Features */
+    .pro-features {
+      padding: 0 24px 24px;
+    }
+    
+    .pro-features h3 {
+      font-size: 12px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    
+    .pro-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    
+    .pro-btn {
+      padding: 12px 8px;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 8px;
+      color: #7c3aed;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    .pro-btn:hover {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+    }
+    
+    /* Status messages */
+    .status {
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+    
+    .status.success {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    
+    .status.error {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Lock Screen (shown when not purchased) -->
+    <div id="lockScreen">
+      <div class="lock-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+      </div>
+      
+      <h1>Premium Calculator Pro</h1>
+      <p class="subtitle">The calculator for professionals</p>
+      
+      <div class="features">
+        <h3>Pro Features Included</h3>
+        <div class="feature-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Advanced scientific functions</span>
+        </div>
+        <div class="feature-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Calculation history</span>
+        </div>
+        <div class="feature-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Unit conversions</span>
+        </div>
+        <div class="feature-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>No ads, ever</span>
+        </div>
+      </div>
+      
+      <div class="price-tag">$4.99 <span>USD</span></div>
+      <p class="one-time">One-time purchase • Yours forever</p>
+      
+      <button id="buyBtn" class="buy-btn" onclick="requestPurchase()">
+        Unlock Pro Features
+      </button>
+      
+      <p id="lockStatus" class="status"></p>
+    </div>
+    
+    <!-- Unlocked App (shown after purchase) -->
+    <div id="unlockedApp">
+      <div class="app-header">
+        <h1>Calculator Pro</h1>
+        <div class="badge">✨ PRO UNLOCKED</div>
+      </div>
+      
+      <div class="calculator">
+        <div class="display">
+          <div id="expression" class="expression"></div>
+          <div id="result" class="result">0</div>
+        </div>
+        
+        <div class="keypad">
+          <button class="key key-func" onclick="clearCalc()">C</button>
+          <button class="key key-func" onclick="toggleSign()">±</button>
+          <button class="key key-func" onclick="percentage()">%</button>
+          <button class="key key-op" onclick="appendOp('/')">÷</button>
+          
+          <button class="key key-num" onclick="appendNum('7')">7</button>
+          <button class="key key-num" onclick="appendNum('8')">8</button>
+          <button class="key key-num" onclick="appendNum('9')">9</button>
+          <button class="key key-op" onclick="appendOp('*')">×</button>
+          
+          <button class="key key-num" onclick="appendNum('4')">4</button>
+          <button class="key key-num" onclick="appendNum('5')">5</button>
+          <button class="key key-num" onclick="appendNum('6')">6</button>
+          <button class="key key-op" onclick="appendOp('-')">−</button>
+          
+          <button class="key key-num" onclick="appendNum('1')">1</button>
+          <button class="key key-num" onclick="appendNum('2')">2</button>
+          <button class="key key-num" onclick="appendNum('3')">3</button>
+          <button class="key key-op" onclick="appendOp('+')">+</button>
+          
+          <button class="key key-num" onclick="appendNum('0')">0</button>
+          <button class="key key-num" onclick="appendNum('.')">.</button>
+          <button class="key key-equals" onclick="calculate()">=</button>
+        </div>
+      </div>
+      
+      <div class="pro-features">
+        <h3>Pro Functions</h3>
+        <div class="pro-btns">
+          <button class="pro-btn" onclick="scientificFn('sqrt')">√x</button>
+          <button class="pro-btn" onclick="scientificFn('pow2')">x²</button>
+          <button class="pro-btn" onclick="scientificFn('pow3')">x³</button>
+          <button class="pro-btn" onclick="scientificFn('sin')">sin</button>
+          <button class="pro-btn" onclick="scientificFn('cos')">cos</button>
+          <button class="pro-btn" onclick="scientificFn('tan')">tan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // microCI Payment Integration
+    // ============================================
+    
+    const PRODUCT_ID = 'calculator-pro';
+    const PRICE = 4.99;
+    const CURRENCY = 'USD';
+    
+    // Check if we're running inside microCI
+    const isInMicroCI = window.parent !== window;
+    
+    // Listen for messages from microCI parent
+    window.addEventListener('message', function(event) {
+      // In production, verify origin: event.origin === 'https://microci.com'
+      const data = event.data;
+      
+      console.log('[REPO] Received message:', data);
+      
+      switch (data.type) {
+        case 'PURCHASE_STATUS':
+          if (data.purchased) {
+            console.log('[REPO] Already purchased!', data.receipt);
+            unlockApp();
+          } else {
+            console.log('[REPO] Not purchased yet');
+            showStatus('');
+          }
+          break;
+          
+        case 'PURCHASE_PENDING':
+          showStatus('Processing payment...');
+          document.getElementById('buyBtn').disabled = true;
+          break;
+          
+        case 'PURCHASE_SUCCESS':
+          console.log('[REPO] Purchase successful!', data.receipt);
+          showStatus('Payment successful! Unlocking...', 'success');
+          setTimeout(unlockApp, 500);
+          break;
+          
+        case 'PURCHASE_CANCELLED':
+          console.log('[REPO] Purchase cancelled');
+          showStatus('Purchase cancelled');
+          document.getElementById('buyBtn').disabled = false;
+          setTimeout(() => showStatus(''), 2000);
+          break;
+          
+        case 'PURCHASE_ALREADY_OWNED':
+          console.log('[REPO] Already owned!');
+          unlockApp();
+          break;
+          
+        case 'PURCHASE_ERROR':
+          console.error('[REPO] Purchase error:', data.error);
+          showStatus('Error: ' + data.error, 'error');
+          document.getElementById('buyBtn').disabled = false;
+          break;
+      }
+    });
+    
+    // Check purchase status on load
+    function checkPurchaseStatus() {
+      if (isInMicroCI) {
+        console.log('[REPO] Checking purchase status...');
+        showStatus('Checking license...');
+        window.parent.postMessage({
+          type: 'GET_PURCHASE_STATUS',
+          productId: PRODUCT_ID
+        }, '*');
+      } else {
+        console.log('[REPO] Not running in microCI - demo mode');
+        showStatus('Demo mode (not in microCI)');
+      }
+    }
+    
+    // Request purchase from microCI
+    function requestPurchase() {
+      if (isInMicroCI) {
+        console.log('[REPO] Requesting purchase...');
+        window.parent.postMessage({
+          type: 'REQUEST_PURCHASE',
+          productId: PRODUCT_ID,
+          amount: PRICE,
+          currency: CURRENCY,
+          description: 'Calculator Pro - Lifetime Access'
+        }, '*');
+      } else {
+        // Demo mode - just unlock
+        alert('Demo mode: In microCI, this would show a payment modal.\n\nUnlocking for demo...');
+        unlockApp();
+      }
+    }
+    
+    // Unlock the app
+    function unlockApp() {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('unlockedApp').style.display = 'block';
+    }
+    
+    // Show status message
+    function showStatus(message, type) {
+      const el = document.getElementById('lockStatus');
+      el.textContent = message;
+      el.className = 'status' + (type ? ' ' + type : '');
+    }
+    
+    // Check on load
+    checkPurchaseStatus();
+    
+    // ============================================
+    // Calculator Logic (the actual app)
+    // ============================================
+    
+    let currentValue = '0';
+    let previousValue = '';
+    let operator = '';
+    let shouldResetDisplay = false;
+    
+    function updateDisplay() {
+      document.getElementById('result').textContent = currentValue;
+      document.getElementById('expression').textContent = 
+        previousValue ? previousValue + ' ' + getDisplayOp(operator) : '';
+    }
+    
+    function getDisplayOp(op) {
+      const ops = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      return ops[op] || op;
+    }
+    
+    function appendNum(num) {
+      if (shouldResetDisplay) {
+        currentValue = '0';
+        shouldResetDisplay = false;
+      }
+      if (num === '.' && currentValue.includes('.')) return;
+      if (currentValue === '0' && num !== '.') {
+        currentValue = num;
+      } else {
+        currentValue += num;
+      }
+      updateDisplay();
+    }
+    
+    function appendOp(op) {
+      if (operator && previousValue) {
+        calculate();
+      }
+      operator = op;
+      previousValue = currentValue;
+      shouldResetDisplay = true;
+      updateDisplay();
+    }
+    
+    function calculate() {
+      if (!operator || !previousValue) return;
+      
+      const prev = parseFloat(previousValue);
+      const curr = parseFloat(currentValue);
+      let result;
+      
+      switch (operator) {
+        case '+': result = prev + curr; break;
+        case '-': result = prev - curr; break;
+        case '*': result = prev * curr; break;
+        case '/': result = curr !== 0 ? prev / curr : 'Error'; break;
+      }
+      
+      currentValue = typeof result === 'number' ? 
+        parseFloat(result.toPrecision(12)).toString() : result;
+      operator = '';
+      previousValue = '';
+      shouldResetDisplay = true;
+      updateDisplay();
+    }
+    
+    function clearCalc() {
+      currentValue = '0';
+      previousValue = '';
+      operator = '';
+      shouldResetDisplay = false;
+      updateDisplay();
+    }
+    
+    function toggleSign() {
+      currentValue = (parseFloat(currentValue) * -1).toString();
+      updateDisplay();
+    }
+    
+    function percentage() {
+      currentValue = (parseFloat(currentValue) / 100).toString();
+      updateDisplay();
+    }
+    
+    function scientificFn(fn) {
+      const val = parseFloat(currentValue);
+      let result;
+      
+      switch (fn) {
+        case 'sqrt': result = Math.sqrt(val); break;
+        case 'pow2': result = Math.pow(val, 2); break;
+        case 'pow3': result = Math.pow(val, 3); break;
+        case 'sin': result = Math.sin(val * Math.PI / 180); break;
+        case 'cos': result = Math.cos(val * Math.PI / 180); break;
+        case 'tan': result = Math.tan(val * Math.PI / 180); break;
+      }
+      
+      currentValue = parseFloat(result.toPrecision(12)).toString();
+      shouldResetDisplay = true;
+      updateDisplay();
+    }
+    
+    // Initialize display
+    updateDisplay();
+  </script>
+</body>
+</html>
